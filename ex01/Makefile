@@ -30,4 +30,4 @@ run: $(NAME)
 run2: $(NAME)
 	valgrind --show-leak-kinds=all --leak-check=full ./$(NAME) Arnold
 
-.PHONY = all clean fclean re run
+.PHONY = all clean fclean re run run2
