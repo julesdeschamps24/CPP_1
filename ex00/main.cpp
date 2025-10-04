@@ -12,6 +12,7 @@ int	main(int ac, char **av)
 	Zombie *z;
 	randomChump(av[1]);
 	z = newZombie(av[2]);
+	z->announce();
 	delete z;
 	return (0);
 }

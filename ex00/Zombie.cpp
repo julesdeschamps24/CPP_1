@@ -3,16 +3,14 @@
 #include <string>
 
 
-Zombie::Zombie( std::string name )
-{
+Zombie::Zombie( std::string name ) {
 	_name = name;	
-	announce();
 }
 
 Zombie::~Zombie(void) {}
 
-std::string Zombie::getZombieName(void) { return (_name); }
+std::string Zombie::getZombieName(void) const { return (_name); }
 
-void Zombie::announce( void ) {
+void Zombie::announce( void ) const {
 	std::cout << getZombieName() << ": BraiiiiiiinnnzzzZ..." << std::endl; 
 }

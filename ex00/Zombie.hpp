@@ -10,9 +10,9 @@ class Zombie
 	 public:
 		Zombie( std::string name );
 		~Zombie();
-		void announce( void );
+		void announce( void ) const;
+		std::string getZombieName() const;
 
-		std::string getZombieName();			
 	 private:
 		std::string _name;
 };
