@@ -6,7 +6,7 @@ SRC = main.cpp
 
 OBJ = $(SRC:.cpp=.o)
 
-ARGS = "test.replace" "a" "z"
+ARGS = "test" "a" "z"
 
 all: $(NAME)
 
@@ -20,7 +20,7 @@ clean:
 	rm -f $(OBJ)
 
 fclean: clean
-	rm -f $(NAME)
+	rm -f $(NAME) $(ARGS).replace
 
 re: fclean all
 
@@ -28,6 +28,6 @@ run: $(NAME)
 	./$(NAME) $(ARGS)
 
 run2: $(NAME)
-	valgrind --show-leak-kinds=all --leak-check=full ./$(NAME) $(ARGS)
+	valgrind --show-leak-kinds=all --leak-check=full --track-fds=yes ./$(NAME) $(ARGS)
 
 .PHONY = all clean fclean re run run2
