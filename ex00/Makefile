@@ -26,6 +26,6 @@ fclean: clean
 re: fclean all
 
 run: $(NAME)
-	./$(NAME) Jules_from_stack Jules_from_heap
+	./$(NAME) Zombie_from_stack Zombie_from_heap
 
 .PHONY = all clean fclean re run
