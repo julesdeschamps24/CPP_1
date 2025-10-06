@@ -31,6 +31,11 @@ void Harl::switch_case(int index)
 	typedef void (Harl::*ptr_func)();
 	ptr_func funcs[4] = {&Harl::debug, &Harl::info, &Harl::warning, &Harl::error};
 	switch (index) {
+		default:
+		{
+			std::cout << "[ Probably complaining about insignificant problems ]" << std::endl;
+			return;
+		}
 		case 0:
 			(harl.*funcs[0])();
 		case 1:
@@ -44,13 +49,12 @@ void Harl::switch_case(int index)
 
 void Harl::complain( std::string level ) {
 	std::string levels[4] = {"DEBUG", "INFO", "WARNING", "ERROR"};
-	for (int i = 0; i != 4; i++)
+	for (int i = 0; i != 5; i++)
 	{
-		if(levels[i] == level)
+		if(levels[i] == level || i == 4)
 		{
 			switch_case(i);
 			return;
 		}
 	}
-	std::cout << "[ Probably complaining about insignificant problems ]" << std::endl;
 };
