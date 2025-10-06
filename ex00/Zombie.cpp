@@ -7,7 +7,9 @@ Zombie::Zombie( std::string name ) {
 	_name = name;	
 }
 
-Zombie::~Zombie(void) {}
+Zombie::~Zombie(void) {
+	std::cout << getZombieName() << " died (again)"<< std::endl;
+}
 
 std::string Zombie::getZombieName(void) const { return (_name); }
 
