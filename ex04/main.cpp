@@ -20,7 +20,7 @@ int check_args(std::string& s1, std::ifstream& inf)
 
 }
 
-int content_replace(std::string& content, std::string& s1, std::string& s2)
+void content_replace(std::string& content, std::string& s1, std::string& s2)
 {
 	size_t pos = 0;
 
@@ -29,7 +29,6 @@ int content_replace(std::string& content, std::string& s1, std::string& s2)
         content.insert(pos, s2);
         pos += s2.length();
     }
-	return (0);
 }
 
 int	main(int ac, char **av)
